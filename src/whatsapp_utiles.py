@@ -17,7 +17,10 @@ def calcula_rango_fechas(mensajes: list[Mensaje])-> tuple[date, date] | None:
     tuple[date, date] | None: Tupla con la fecha del primer y último mensaje, o None si la lista está vacía.
     """
     # TODO: Ejercicio 1
-    pass
+    if not mensajes:
+        return None
+    res = (mensajes[0][0], mensajes[-1][0])
+    return res
 
 def filtra_mensajes_por_fechas(mensajes: list[Mensaje], fecha_inicio: date|None=None, fecha_fin: date|None=None) -> list[Mensaje]:
     """
@@ -33,7 +36,12 @@ def filtra_mensajes_por_fechas(mensajes: list[Mensaje], fecha_inicio: date|None=
     list[Mensaje]: Lista de mensajes filtrados.
     """
     # TODO: Ejercicio 2
-    pass
+    res = []
+    
+    for m in mensajes:
+        if (fecha_inicio == None or m.fecha >= fecha_inicio) and (fecha_fin == None or m.fecha <= fecha_fin ):
+            res.append(m)
+    return res
 
 def cuenta_mensajes_por_usuario(mensajes: list[Mensaje]) -> dict[str, int]:
     """
@@ -46,6 +54,7 @@ def cuenta_mensajes_por_usuario(mensajes: list[Mensaje]) -> dict[str, int]:
     dict[str, int]: Diccionario con el conteo de mensajes por usuario.
     """
     # TODO: Ejercicio 3.1
+    return Counter(m.usuario for m in mensajes)
     pass
 
 def cuenta_mensajes_por_hora(mensajes: list[Mensaje]) -> dict[int, int]:
@@ -59,7 +68,7 @@ def cuenta_mensajes_por_hora(mensajes: list[Mensaje]) -> dict[int, int]:
     dict[int, int]: Diccionario con el conteo de mensajes por hora.
     """    
     # TODO: Ejercicio 3.2
-    pass
+    return Counter(m.hora.hour for m in mensajes)
     
 def cuenta_mensajes_por_dia_semana(mensajes: list[Mensaje]) -> dict[str, int]:
     """
@@ -73,6 +82,11 @@ def cuenta_mensajes_por_dia_semana(mensajes: list[Mensaje]) -> dict[str, int]:
     dict[str, int]: Diccionario con el conteo de mensajes por día de la semana.
     """
     # TODO: Ejercicio 3.3
+    dias_mensajes = []
+    for m in mensajes:
+        dias_mensajes.append(DIAS_SEMANA[m.fecha.weekday()])
+        
+    return Counter(dias_mensajes)
     pass
 
 def calcula_longitud_media_por_usuario(mensajes: list[Mensaje]) -> dict[str, float]:
@@ -86,6 +100,7 @@ def calcula_longitud_media_por_usuario(mensajes: list[Mensaje]) -> dict[str, flo
     dict[str, float]: Diccionario con la longitud media de los mensajes por usuario.
     """
     # TODO: Ejercicio 4
+    diccionario = defaultdict
     pass
 
 def detecta_dia_mas_activo(mensajes: list[Mensaje]) -> tuple[date, int]|None:
